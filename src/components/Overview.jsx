@@ -14,19 +14,37 @@ function Bar({ label, value, goal, color, note }) {
   );
 }
 
-export default function Overview({ db, ov, snap, series, ins, asOf, go }) {
+export default function Overview({ db, ov, snap, series, ins, brief, asOf, go, api }) {
   const t = snap.totals, g = snap.goals, p = snap.projection, post = snap.phase === 'post', pre = snap.phase === 'pre';
   const visVal = pre ? p.visitors : t.visitors;
   const cut = series.map((r) => (r.date <= asOf ? r : { date: r.date, identified_goal: r.identified_goal, registration_goal: r.registration_goal, visitors_goal: r.visitors_goal, budget: r.budget }));
   const ev = [db.event.starts_at.slice(0, 10), db.event.ends_at.slice(0, 10)];
   const dateTick = (d) => fmtDate(d);
+  const KIND = { stop: ['Stop', 'k-stop'], scale: ['Scale', 'k-scale'], pace: ['Pace', 'k-pace'] };
   return (
     <div>
+      <section className="brief">
+        <div className="brief-h"><span className="brief-tag">Briefing as of {fmtDate(asOf)}</span><p>{brief.headline}</p></div>
+        {brief.actions.length > 0 && (
+          <div className="acts">
+            {brief.actions.map((a, i) => (
+              <div className={`act-card ${KIND[a.kind][1]}`} key={i}>
+                <div className="act-t"><span className="act-k">{KIND[a.kind][0]}</span>{a.title}</div>
+                <div className="act-d">{a.detail}</div>
+                <div className="act-b">
+                  <button className="primary sm" onClick={() => api.askAnalyst(a.question)}>Ask the analyst</button>
+                  {a.task && <button className="ghost sm" onClick={() => api.addTask(a.task)}>Add as task</button>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
       <section className="tiles">
-        <Tile label="Identified external people" value={n(t.identified)} sub={g ? `goal ${n(g.identified.goal)} (${pct(g.identified.pct_of_goal)})${pre ? ` | pace ${pct(g.identified.pace)}` : ''}` : ''} tone={g && pre && g.identified.pace < 0.9 ? 'warn' : 'good'} />
-        <Tile label="Registered people" value={n(t.registered)} sub={g ? `goal ${n(g.registered.goal)} (${pct(g.registered.pct_of_goal)})${pre ? ` | pace ${pct(g.registered.pace)}` : ''}` : ''} tone={g && (pre ? g.registered.pace < 0.9 : g.registered.pct_of_goal < 1) ? 'bad' : 'good'} />
-        <Tile label={pre ? 'Projected verified visitors' : 'Verified external visitors'} value={n(visVal)} sub={g ? `goal ${n(g.visitors.goal)} | ${visVal - g.visitors.goal >= 0 ? '+' : ''}${n(visVal - g.visitors.goal)}${pre ? ' (assumption)' : snap.phase === 'during' ? ' (so far)' : ''}` : ''} tone={g && visVal < g.visitors.goal ? 'bad' : 'good'} />
-        <Tile label="Marketing spend" value={money(t.spend)} sub={g ? `${pct(g.spend.pct)} of ${money(g.budget)} approved` : ''} tone={g && g.spend.pct > 1 ? 'bad' : ''} />
+        <Tile label="Identified external people" value={n(t.identified)} sub={g ? `goal ${n(g.identified.goal)} (${pct(g.identified.pct_of_goal)})${pre ? ` | pace ${pct(g.identified.pace)}` : ''}` : ''} tone={g && pre && g.identified.pace < 0.9 ? 'warn' : 'good'} hint="Distinct external people in the People table first seen on or before the date. Internal, staff and test people are excluded." />
+        <Tile hint="Distinct external people with a registration created on or before the date, in any status." label="Registered people" value={n(t.registered)} sub={g ? `goal ${n(g.registered.goal)} (${pct(g.registered.pct_of_goal)})${pre ? ` | pace ${pct(g.registered.pace)}` : ''}` : ''} tone={g && (pre ? g.registered.pace < 0.9 : g.registered.pct_of_goal < 1) ? 'bad' : 'good'} />
+        <Tile hint="Verified visitor = distinct external person with an admitted AND verified check-in. Before the event this is an assumption-based projection." label={pre ? 'Projected verified visitors' : 'Verified external visitors'} value={n(visVal)} sub={g ? `goal ${n(g.visitors.goal)} | ${visVal - g.visitors.goal >= 0 ? '+' : ''}${n(visVal - g.visitors.goal)}${pre ? ' (assumption)' : snap.phase === 'during' ? ' (so far)' : ''}` : ''} tone={g && visVal < g.visitors.goal ? 'bad' : 'good'} />
+        <Tile hint="Net posted marketing spend (debits minus credits) up to the date, against the approved budget in force." label="Marketing spend" value={money(t.spend)} sub={g ? `${pct(g.spend.pct)} of ${money(g.budget)} approved` : ''} tone={g && g.spend.pct > 1 ? 'bad' : ''} />
         <Tile label={post ? 'Cost per verified visitor' : 'Cost per registered person'} value={money(post ? t.cost_per_visitor : t.cost_per_registered)} sub={`portfolio average, ${post ? 'incl. walk-ins' : 'to date'}`} />
         <Tile label={post ? 'Show-up of registered' : 'Confirmed of registered'} value={pct(post ? t.show_up_registered : t.confirm_rate)} sub={post ? `${n(t.visitors_registered)} of ${n(t.registered)} attended` : `${n(t.confirmed)} confirmed, ${n(t.cancelled)} cancelled`} />
       </section>

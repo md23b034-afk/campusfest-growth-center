@@ -12,6 +12,13 @@ Growth command center for **Challenge A: Attendee Growth**, built on the supplie
 | 4. Manage execution | **Plan and data**: edit targets (versioned), budget caps, decision thresholds, and the daily marketing ledger (edit, add, hide rows). **Tasks**: owners, due dates, status. Every edit recalculates every number |
 | 5. Embedded AI analyst | Right-hand panel. Gemini function calling over the real dataset and your edits. Proposes tasks, budget moves and status changes that only happen after you press Confirm |
 
+## Interface
+
+- **Briefing card** at the top of Overview: a plain-language summary for the selected date and up to four prioritised actions (stop, pace, scale). Each has **Ask the analyst** (sends a ready-made question) and **Add as task** (creates a task with owner and due date). The briefing updates as you edit data or confirm proposals.
+- **Timeline slider** under the header, with the plan change (15 Mar) and event days marked, plus date picker, -7d/+7d and quick jumps. Everything on screen follows the selected date.
+- **Sticky header and tabs**, tab shown in the URL (`#campaigns`), tooltips on the key tiles that state the exact definition.
+- **Analyst panel**: suggested questions, "Data used" with expandable tool calls, copy answer, clear chat, typing indicator, confirm cards for proposed actions.
+
 ## The dataset rules, and where they are enforced (`src/lib/engine.js`)
 
 | Rule from the dataset's Read me | How the code handles it |
@@ -56,8 +63,9 @@ All thresholds are editable under Plan and data.
 3. Tools: `get_snapshot`, `get_campaigns`, `get_timeseries`, `compare_dates`, `query_data` (a safe filter/group/count/sum over the raw tables, with de-duplication, cutoff and the default definitions applied), `get_plan`, `list_tasks`, `calculate`, `what_if_budget_move`, `propose_task`, `propose_budget_move`, `propose_campaign_status`.
 4. The same engine code feeds the dashboard and the tools, so they cannot disagree.
 5. Dates outside 15 Jan to 20 Apr 2025 are refused by the tools instead of guessed.
-6. `propose_*` tools only return a proposal. The UI shows **Confirm / Dismiss**; on Confirm the app re-validates (for example that the cap still has room as of the date) and saves.
-7. The system prompt states what the data can and cannot do (no revenue, no demographics, no causal proof, nothing after 20 Apr 2025, no sponsor data in this app).
+6. If the configured model is not available to your key, the server tries `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-flash-latest` in turn, and retries once on a 429/503. Set `GEMINI_MODEL` to force a specific model.
+7. `propose_*` tools only return a proposal. The UI shows **Confirm / Dismiss**; on Confirm the app re-validates (for example that the cap still has room as of the date) and saves.
+8. The system prompt states what the data can and cannot do (no revenue, no demographics, no causal proof, nothing after 20 Apr 2025, no sponsor data in this app).
 
 Questions worth testing:
 - "As of 31 March, which campaign should I stop?" then "what if I move its unspent cap to Student Referrals?"
@@ -76,7 +84,7 @@ Requires Node 18+.
 npm install
 cp .env.example .env     # add GEMINI_API_KEY (free key: https://aistudio.google.com)
 npm run dev              # app and /api/chat on http://localhost:5173
-npm test                 # 24 tests, no network needed
+npm test                 # 26 tests, no network needed
 npm run build
 ```
 
@@ -114,7 +122,7 @@ React 18, Vite 5, Recharts, Supabase (optional), Google Gemini API, Vercel. Buil
 ## What was tested, and what was not
 
 Tested:
-- 24 automated tests: six dates against pandas (identified, registered, status counts, visitors, spend, target version), per-campaign numbers, de-duplication counts, exclusions, no leakage, latest-status replay, time series, overlay edits, zones, projection, the query tool, what-if, calculator, proposals and re-validation, and the full tool-calling loop with a **stubbed** Gemini.
+- 26 automated tests: six dates against pandas (identified, registered, status counts, visitors, spend, target version), per-campaign numbers, de-duplication counts, exclusions, no leakage, latest-status replay, time series, overlay edits, zones, projection, the query tool, what-if, calculator, proposals and re-validation, and the full tool-calling loop with a **stubbed** Gemini.
 - Browser test (Playwright): date travel, edits that persist after reload (targets, ledger rows), tasks, clear error when the API key is missing, Confirm on three proposal types, Reset.
 
 **Not tested:**

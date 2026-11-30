@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildDb, defaultOverlay, snapshot, timeseries, insights, query, whatIfMove, calculate } from '../src/lib/engine.js';
+import { buildDb, defaultOverlay, snapshot, timeseries, insights, query, whatIfMove, calculate, briefing } from '../src/lib/engine.js';
 
 const raw = JSON.parse(fs.readFileSync(new URL('../public/attendee.json', import.meta.url)));
 const db = buildDb(raw);
@@ -131,4 +131,14 @@ test('what-if and calculator validate input', () => {
   assert.equal(w.ok, true); assert.ok(w.assumptions.length >= 2);
   assert.equal(whatIfMove(db, ov0(), '2025-03-31', 'C03', 'C06', 9e9).ok, false);
   assert.equal(calculate('2800/3200').result, 0.875); assert.equal(calculate('require("fs")').ok, false);
+});
+
+test('briefing: prioritised actions follow the data at each date', () => {
+  const b = briefing(snapshot(db, ov0(), '2025-03-31'), ov0());
+  assert.match(b.headline, /2,337 people have registered/); assert.match(b.headline, /below the 2,200 goal/);
+  assert.equal(b.actions[0].kind, 'stop'); assert.equal(b.actions[0].cid, 'C03'); assert.equal(b.actions[0].task.due, '2025-04-03');
+  assert.ok(b.actions.some((a) => a.kind === 'pace')); assert.ok(b.actions.some((a) => a.kind === 'scale'));
+  const e = briefing(snapshot(db, ov0(), '2025-04-20'), ov0());
+  assert.match(e.headline, /2,050 verified external visitors/); assert.match(e.headline, /150 short/);
+  assert.equal(e.actions.filter((a) => a.kind === 'stop').length, 2);
 });

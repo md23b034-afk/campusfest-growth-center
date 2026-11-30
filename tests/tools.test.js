@@ -69,8 +69,20 @@ test('chat loop: stubbed Gemini calls tools in sequence and returns a proposal; 
   assert.equal(out.proposals[0].campaign_id, 'C03'); assert.ok(sawHeader && sawSystemDate); assert.match(out.reply, /Proposed/);
 });
 
+test('chat loop: falls back to another model when the first is unavailable, and retries once on 429', async () => {
+  const seen = []; let n429 = 0;
+  const fetchImpl = async (url) => {
+    seen.push(url.match(/models\/([^:]+):/)[1]);
+    if (seen.at(-1) === 'bad-model') return { ok: false, status: 404, text: async () => 'models/bad-model is not found for API version' };
+    if (!n429++) return { ok: false, status: 429, text: async () => 'slow down' };
+    return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }) };
+  };
+  const out = await chatLoop({ messages: [{ role: 'user', content: 'hi' }], overlay: defaultOverlay(db), asOf: '2025-03-31', db, key: 'K', model: 'bad-model', fetchImpl, sleep: async () => {} });
+  assert.deepEqual(seen, ['bad-model', 'gemini-2.5-flash', 'gemini-2.5-flash']); assert.equal(out.model, 'gemini-2.5-flash'); assert.equal(out.reply, 'ok');
+});
+
 test('chat loop: API errors surface instead of faking an answer', async () => {
-  await assert.rejects(chatLoop({ messages: [{ role: 'user', content: 'hi' }], overlay: defaultOverlay(db), asOf: '2025-03-31', db, key: 'K', model: 'm', fetchImpl: async () => ({ ok: false, status: 429, text: async () => 'quota' }) }), /Gemini API error 429/);
+  await assert.rejects(chatLoop({ messages: [{ role: 'user', content: 'hi' }], overlay: defaultOverlay(db), asOf: '2025-03-31', db, key: 'K', model: 'm', fetchImpl: async () => ({ ok: false, status: 403, text: async () => 'forbidden' }) }), /Gemini API error 403/);
 });
 
 test('server loader reads the dataset file the same way Vercel does', async () => {

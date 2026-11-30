@@ -14,7 +14,7 @@ export const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 export const inr = (v) => (v === null || v === undefined || Number.isNaN(v) ? 'n/a' : `₹${Math.round(v).toLocaleString('en-IN')}`);
 const eod = (d) => `${d}T23:59:59`;
 const dayOf = (iso) => iso.slice(0, 10);
-const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+export const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 const diffDays = (a, b) => Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000);
 const weekStart = (d) => { const t = new Date(d + 'T00:00:00Z'); const k = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - k); return t.toISOString().slice(0, 10); };
 const safeDiv = (a, b) => (b > 0 ? a / b : null);
@@ -336,6 +336,31 @@ export function insights(snap, ov) {
   out.push({ sev: 'low', title: 'Data cleaning applied', detail: `${dupTotal} repeated import rows removed (${Object.entries(rem).map(([k, v]) => `${k}: ${v}`).join(', ')}). Internal, staff and test people are excluded from attendee counts.` });
   return out;
 }
+
+// ------------------------------------------------------------------ briefing: plain-language summary + prioritised actions
+export function briefing(snap, ov) {
+  const g = snap.goals, p = snap.projection, t = snap.totals;
+  const n = (v) => Math.round(v).toLocaleString('en-IN');
+  const pc = (v) => `${Math.round(v * 100)}%`;
+  let headline = '';
+  if (g) {
+    if (snap.phase === 'pre') headline = `${n(t.registered)} people have registered (${pc(g.registered.pace)} of the straight-line pace to the ${n(g.registered.goal)} goal). On current trends about ${n(p.visitors)} verified visitors would attend, ${p.visitors_vs_goal >= 0 ? 'above' : 'below'} the ${n(g.visitors.goal)} goal.`;
+    else if (snap.phase === 'during') headline = `Event in progress: ${n(t.visitors)} verified external visitors so far against a goal of ${n(g.visitors.goal)}.`;
+    else headline = `${n(t.visitors)} verified external visitors against a goal of ${n(g.visitors.goal)} (${g.visitors.actual >= g.visitors.goal ? 'goal met' : `${n(g.visitors.gap)} short`}). ${money(t.spend)} spent of ${money(g.budget)} approved.`;
+  }
+  const act = [];
+  const addDays3 = addDays(snap.as_of, 3);
+  for (const c of snap.campaigns) if (c.status === 'active' && c.zone === 'stop')
+    act.push({ kind: 'stop', cid: c.id, title: `Stop or cut back ${c.name}`, detail: `${snap.base.basis_label} is ${money(c.ratio * snap.base.metric)}, ${c.ratio.toFixed(1)}x the portfolio average.${c.reasons.length ? ' ' + c.reasons.join('; ') + '.' : ''}`,
+      question: `Why is ${c.name} in the Stop zone as of ${snap.as_of}, and what should I do with its unspent budget?`, task: { campaign_id: c.id, title: `Review and cut back ${c.name} (${c.ratio.toFixed(1)}x average cost)`, owner: c.owner, due: addDays3 } });
+  if (snap.phase === 'pre' && g && g.registered.pace !== null && g.registered.pace < 0.9)
+    act.push({ kind: 'pace', title: 'Registrations are behind pace', detail: `${n(g.registered.actual)} registered vs ${n(g.registered.expected)} expected by now. Look for the campaign with the biggest gap.`, question: `Where are we losing the most registrations as of ${snap.as_of}?` });
+  const sc = snap.campaigns.filter((c) => c.status === 'active' && c.zone === 'scale').sort((a, b) => a.ratio - b.ratio).slice(0, 2);
+  for (const c of sc) act.push({ kind: 'scale', cid: c.id, title: `Scale ${c.name}`, detail: `${snap.base.basis_label} is ${money(c.ratio * snap.base.metric)}, ${c.ratio.toFixed(2)}x the portfolio average, with no weak signal.`,
+    question: `If I add budget to ${c.name} as of ${snap.as_of}, what would I gain? Use the reserve or a campaign in the Stop zone.`, task: { campaign_id: c.id, title: `Raise the cap and add a push for ${c.name}`, owner: c.owner, due: addDays3 } });
+  return { headline, actions: act.slice(0, 4) };
+}
+const money = inr;
 
 // ------------------------------------------------------------------ generic query tool
 const TABLES = {

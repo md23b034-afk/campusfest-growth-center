@@ -18,6 +18,6 @@ export function actionText(c, snap) {
   }
 }
 
-export function Tile({ label, value, sub, tone }) {
-  return <div className={`tile ${tone || ''}`}><div className="tl">{label}</div><div className="tv">{value}</div><div className="ts">{sub}</div></div>;
+export function Tile({ label, value, sub, tone, hint }) {
+  return <div className={`tile ${tone || ''}`} title={hint || ''}><div className="tl">{label}{hint ? <span className="info" aria-hidden="true">i</span> : null}</div><div className="tv">{value}</div><div className="ts">{sub}</div></div>;
 }
