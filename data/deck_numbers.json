@@ -1,0 +1,436 @@
+{
+ "final": {
+  "identified": 3625,
+  "registered": 2800,
+  "confirmed": 2500,
+  "visitors": 2050,
+  "visitors_reg": 1925,
+  "walkins": 125,
+  "spend": 274000,
+  "cpv": 133.65853658536585,
+  "showup_conf": 0.77,
+  "showup_reg": 0.6875,
+  "cancelled": 183,
+  "waitlisted": 88,
+  "interested": 29,
+  "optout": 229,
+  "emailed": 1400
+ },
+ "goals": {
+  "version": "Attendee revised plan",
+  "effective_at": "2025-03-15T09:00:00",
+  "budget": 300000,
+  "identified": {
+   "goal": 3600,
+   "actual": 3625,
+   "expected": 3600,
+   "pct_of_goal": 1.0069444444444444,
+   "pace": 1.0069444444444444
+  },
+  "registered": {
+   "goal": 3200,
+   "actual": 2800,
+   "expected": 3200,
+   "pct_of_goal": 0.875,
+   "pace": 0.875
+  },
+  "visitors": {
+   "goal": 2200,
+   "actual": 2050,
+   "pct_of_goal": 0.9318181818181818,
+   "gap": 150
+  },
+  "spend": {
+   "budget": 300000,
+   "spent": 274000,
+   "pct": 0.9133333333333333,
+   "expected_pct": 1
+  }
+ },
+ "base_avg_cpv": 142.33766233766235,
+ "campaigns": [
+  {
+   "id": "C01",
+   "name": "Campus Ambassadors",
+   "spend": 42000,
+   "identified": 600,
+   "registered": 520,
+   "confirmed": 480,
+   "visitors": 390,
+   "show_up": 0.75,
+   "cpv": 107.6923076923077,
+   "cpr": 80.76923076923077,
+   "opt": 0.08571428571428572,
+   "conv": 0.8666666666666667,
+   "conf": 0.9230769230769231,
+   "share_spend": 0.15328467153284672,
+   "share_vis": 0.1902439024390244,
+   "zone": "keep"
+  },
+  {
+   "id": "C02",
+   "name": "Paid Social",
+   "spend": 93000,
+   "identified": 960,
+   "registered": 680,
+   "confirmed": 580,
+   "visitors": 340,
+   "show_up": 0.5,
+   "cpv": 273.52941176470586,
+   "cpr": 136.76470588235293,
+   "opt": 0.26,
+   "conv": 0.7083333333333334,
+   "conf": 0.8529411764705882,
+   "share_spend": 0.33941605839416056,
+   "share_vis": 0.16585365853658537,
+   "zone": "stop"
+  },
+  {
+   "id": "C03",
+   "name": "Creator Partners",
+   "spend": 59000,
+   "identified": 490,
+   "registered": 350,
+   "confirmed": 290,
+   "visitors": 175,
+   "show_up": 0.5,
+   "cpv": 337.14285714285717,
+   "cpr": 168.57142857142858,
+   "opt": 0.18859649122807018,
+   "conv": 0.7142857142857143,
+   "conf": 0.8285714285714286,
+   "share_spend": 0.21532846715328466,
+   "share_vis": 0.08536585365853659,
+   "zone": "stop"
+  },
+  {
+   "id": "C04",
+   "name": "College Partnerships",
+   "spend": 31000,
+   "identified": 500,
+   "registered": 450,
+   "confirmed": 420,
+   "visitors": 385,
+   "show_up": 0.8555555555555555,
+   "cpv": 80.51948051948052,
+   "cpr": 68.88888888888889,
+   "opt": 0.09876543209876543,
+   "conv": 0.9,
+   "conf": 0.9333333333333333,
+   "share_spend": 0.11313868613138686,
+   "share_vis": 0.1878048780487805,
+   "zone": "scale"
+  },
+  {
+   "id": "C05",
+   "name": "Student Referrals",
+   "spend": 19000,
+   "identified": 410,
+   "registered": 350,
+   "confirmed": 320,
+   "visitors": 275,
+   "show_up": 0.7857142857142857,
+   "cpv": 69.0909090909091,
+   "cpr": 54.285714285714285,
+   "opt": 0.0945945945945946,
+   "conv": 0.8536585365853658,
+   "conf": 0.9142857142857143,
+   "share_spend": 0.06934306569343066,
+   "share_vis": 0.13414634146341464,
+   "zone": "scale"
+  },
+  {
+   "id": "C06",
+   "name": "Organic Search",
+   "spend": 14000,
+   "identified": 290,
+   "registered": 250,
+   "confirmed": 225,
+   "visitors": 195,
+   "show_up": 0.78,
+   "cpv": 71.7948717948718,
+   "cpr": 56,
+   "opt": 0.10784313725490197,
+   "conv": 0.8620689655172413,
+   "conf": 0.9,
+   "share_spend": 0.051094890510948905,
+   "share_vis": 0.0951219512195122,
+   "zone": "scale"
+  },
+  {
+   "id": "C07",
+   "name": "Community Groups",
+   "spend": 16000,
+   "identified": 250,
+   "registered": 200,
+   "confirmed": 185,
+   "visitors": 165,
+   "show_up": 0.825,
+   "cpv": 96.96969696969697,
+   "cpr": 80,
+   "opt": 0.1,
+   "conv": 0.8,
+   "conf": 0.925,
+   "share_spend": 0.058394160583941604,
+   "share_vis": 0.08048780487804878,
+   "zone": "scale"
+  }
+ ],
+ "mid": {
+  "base": 106.1831407787762,
+  "campaigns": [
+   {
+    "id": "C01",
+    "name": "Campus Ambassadors",
+    "cpr": 85.24229074889868,
+    "ratio": 0.8027855469682701,
+    "zone": "keep",
+    "opt": 0.07731958762886598
+   },
+   {
+    "id": "C02",
+    "name": "Paid Social",
+    "cpr": 135.8490566037736,
+    "ratio": 1.2793844258836142,
+    "zone": "change",
+    "opt": 0.23095238095238096
+   },
+   {
+    "id": "C03",
+    "name": "Creator Partners",
+    "cpr": 194.68085106382978,
+    "ratio": 1.833444081951119,
+    "zone": "stop",
+    "opt": 0.1919191919191919
+   },
+   {
+    "id": "C04",
+    "name": "College Partnerships",
+    "cpr": 76.59574468085107,
+    "ratio": 0.721355048636506,
+    "zone": "keep",
+    "opt": 0.08391608391608392
+   },
+   {
+    "id": "C05",
+    "name": "Student Referrals",
+    "cpr": 68.5546875,
+    "ratio": 0.6456268574954664,
+    "zone": "scale",
+    "opt": 0.08396946564885496
+   },
+   {
+    "id": "C06",
+    "name": "Organic Search",
+    "cpr": 58.064516129032256,
+    "ratio": 0.5468336659018673,
+    "zone": "scale",
+    "opt": 0.12048192771084337
+   },
+   {
+    "id": "C07",
+    "name": "Community Groups",
+    "cpr": 78.52760736196319,
+    "ratio": 0.7395487342531049,
+    "zone": "keep",
+    "opt": 0.0967741935483871
+   }
+  ],
+  "goals": {
+   "version": "Attendee revised plan",
+   "effective_at": "2025-03-15T09:00:00",
+   "budget": 300000,
+   "identified": {
+    "goal": 3600,
+    "actual": 3320,
+    "expected": 3103.448275862069,
+    "pct_of_goal": 0.9222222222222223,
+    "pace": 1.0697777777777777
+   },
+   "registered": {
+    "goal": 3200,
+    "actual": 2337,
+    "expected": 2758.620689655172,
+    "pct_of_goal": 0.7303125,
+    "pace": 0.8471625000000002
+   },
+   "visitors": {
+    "goal": 2200,
+    "actual": 0,
+    "pct_of_goal": 0,
+    "gap": 2200
+   },
+   "spend": {
+    "budget": 300000,
+    "spent": 248150,
+    "pct": 0.8271666666666667,
+    "expected_pct": 0.8620689655172413
+   }
+  },
+  "projection": {
+   "phase": "pre",
+   "days_to_event": 12,
+   "show_up_assumption": 0.75,
+   "identified": 3995,
+   "registered": 2925,
+   "confirmed": 2456,
+   "visitors": 1842,
+   "visitors_note": "Assumption-based: projected confirmed registrations x show-up assumption. Walk-ins are not included.",
+   "visitors_vs_goal": -358,
+   "registered_vs_goal": -275,
+   "identified_vs_goal": 395
+  }
+ },
+ "lever": {
+  "V0": 2050,
+  "base": {
+   "mf": 2,
+   "moved": 40000,
+   "reserve": 26000,
+   "pts": 0.03,
+   "from_reserve": 173.94584495512976,
+   "moved_gain": 267.60899223866113,
+   "moved_loss": 146.23655913978496,
+   "net_realloc": 121.37243309887617,
+   "showup": 75,
+   "total": 2420.3182780540064,
+   "extra_identified_needed": 627.7005038539185
+  },
+  "stretch": {
+   "mf": 1.3,
+   "moved": 80000,
+   "reserve": 26000,
+   "pts": 0.06,
+   "from_reserve": 267.60899223866113,
+   "moved_gain": 823.412283811265,
+   "moved_loss": 271.7787497721888,
+   "net_realloc": 551.6335340390762,
+   "showup": 150,
+   "total": 3019.242526277737,
+   "extra_identified_needed": 1550.9616179141108
+  },
+  "mix": {
+   "C05": 0.35,
+   "C06": 0.3,
+   "C04": 0.25,
+   "C07": 0.1
+  },
+  "eff_identified_2025": 1450
+ },
+ "ideas": {
+  "recov": 52,
+  "optout": 0
+ },
+ "groups": {
+  "expensive": {
+   "spend": 152000,
+   "visitors": 515,
+   "cpv": 295.1456310679612,
+   "show_up": 0.5,
+   "share_spend": 0.5547445255474452,
+   "share_vis": 0.25121951219512195
+  },
+  "efficient": {
+   "spend": 80000,
+   "visitors": 1020,
+   "cpv": 78.43137254901961,
+   "show_up": 0.816,
+   "share_spend": 0.291970802919708,
+   "share_vis": 0.4975609756097561
+  },
+  "ambassadors": {
+   "spend": 42000,
+   "visitors": 390,
+   "cpv": 107.6923076923077,
+   "show_up": 0.75,
+   "share_spend": 0.15328467153284672,
+   "share_vis": 0.1902439024390244
+  }
+ },
+ "series": [
+  {
+   "date": "2025-01-15",
+   "registered": 0,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-01-22",
+   "registered": 9,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-01-29",
+   "registered": 73,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-02-05",
+   "registered": 221,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-02-12",
+   "registered": 460,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-02-19",
+   "registered": 753,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-02-26",
+   "registered": 1046,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-03-05",
+   "registered": 1251,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-03-12",
+   "registered": 1440,
+   "rg": 2800,
+   "vg": 1800
+  },
+  {
+   "date": "2025-03-19",
+   "registered": 1731,
+   "rg": 3200,
+   "vg": 2200
+  },
+  {
+   "date": "2025-03-26",
+   "registered": 2089,
+   "rg": 3200,
+   "vg": 2200
+  },
+  {
+   "date": "2025-04-02",
+   "registered": 2426,
+   "rg": 3200,
+   "vg": 2200
+  },
+  {
+   "date": "2025-04-09",
+   "registered": 2760,
+   "rg": 3200,
+   "vg": 2200
+  },
+  {
+   "date": "2025-04-16",
+   "registered": 2800,
+   "rg": 3200,
+   "vg": 2200
+  }
+ ]
+}

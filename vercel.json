@@ -1,0 +1,3 @@
+{
+  "functions": { "api/chat.js": { "includeFiles": "public/attendee.json", "maxDuration": 60 } }
+}
